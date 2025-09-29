@@ -1,0 +1,7 @@
+my-go-project/
+├── go.mod         # Module definition
+├── go.sum         # Dependencies checksum
+├── main.go        # Entry point
+└── pkg/           # Package directory
+    └── service/   # Service components
+        └── handler.go

@@ -1,0 +1,244 @@
+Go Introduction: A Modern Programming Language
+Tags: golang, programming, introduction
+
+Younes Mahmoudi
+Quera & Khajeh Nasir
+
+* Why Go?
+
+- Modern challenges need modern solutions
+- Growing complexity in software development
+- Need for:
+- Better concurrency handling
+- Faster compilation
+- Simpler dependency management
+- Enhanced performance
+- Clean syntax
+
+* History and Creation
+
+- Developed at Google in 2007
+- Released as open-source in 2009
+- Created by industry veterans:
+- [[https://github.com/robpike][Rob Pike]]
+- [[https://en.wikipedia.org/wiki/Ken_Thompson][Ken Thompson]]
+- [[https://github.com/griesemer][Robert Griesemer]]
+- [[https://github.com/rsc][Russ Cox]]
+
+* Companies Using Go
+
+.image /examples/images/companies.png
+
+* Why Go?
+
+- Modern challenges need modern solutions
+- Growing complexity in software development
+- Need for:
+- Better concurrency handling
+- Faster compilation
+- Simpler dependency management
+- Enhanced performance
+- Clean syntax
+
+* History and Creation
+
+- Developed at Google in 2007
+- Released as open-source in 2009
+- Created by industry veterans:
+- [[https://github.com/robpike][Rob Pike]]
+- [[https://en.wikipedia.org/wiki/Ken_Thompson][Ken Thompson]]
+- [[https://github.com/griesemer][Robert Griesemer]]
+- [[https://github.com/rsc][Russ Cox]]
+
+* Companies Using Go
+
+.image /examples/images/companies.png
+
+- Google: Internal infrastructure
+- Uber: Microservices architecture
+- Docker: Container technology
+- Kubernetes: Container orchestration
+- Twitch: Real-time streaming
+- Dropbox: Performance-critical components
+
+* Go vs Other Languages
+
+Python:
+- ✓ Easy to learn
+- ✓ Rich ecosystem
+- ✗ GIL Global Interpreter Lock limitations
+- ✗ Interpreted performance
+
+C++:
+- ✓ High performance
+- ✓ Low-level control
+- ✗ Complex syntax
+- ✗ Manual memory management
+
+Go:
+- ✓ Built-in concurrency
+- ✓ Fast compilation
+- ✓ Garbage collection
+- ✓ Simple syntax
+- ✗ Younger ecosystem
+- ✗ Verbose error handling
+
+* Key Characteristics of Go
+
+Static Typing
+
+- Type safety at compile time
+- Better performance
+- Catches errors early
+
+Garbage Collection
+
+- Automatic memory management
+- Just heap segment
+- Concurrent garbage collector
+- Mark and sweep
+
+Built-in Concurrency
+
+- Goroutines: lightweight threads
+- Channels for communication
+- "Share memory by communicating"
+
+* Key Characteristics of Go
+
+Go Runtime
+
+- Efficient scheduling
+- Memory management
+- Garbage collection
+- Concurrency (Goroutine and scheduler (M_P_G model))
+
+Functions as First-Class Citizens
+
+- Functions can be assigned to variables
+- Passed as arguments
+- Returned from other functions
+- Closures support
+
+* Key Characteristics of Go
+
+Fast Compilation
+
+- Dependencies analyzed efficiently
+- No circular dependencies
+- Package system
+
+Easy to Learn
+
+- Clean syntax
+- Minimal feature set
+- Strong standard library
+- Extensive documentation
+
+* Go Philosophy: Simplicity
+
+Up to now (Go 1.23), Go has only 25 keywords:
+
+.code examples/keywords.go
+
+* Project Structure
+
+.image examples/images/go_program_structure.png
+
+* Project Structure
+
+Modern Go (1.11+):
+.code examples/structure.txt
+- Modules replaced GOPATH
+- Better dependency management
+- Versioning support
+
+* Basic Syntax & Hello, World!
+
+.play examples/hello.go
+
+* Interfaces and I/O
+
+.code examples/utils/string_rw.go
+
+* Interfaces and I/O continue
+
+.code examples/interface.go
+
+* Traditional calculator
+
+.play examples/calc_traditional.go
+
+* Rewrite with functions
+
+Functions in go are first class
+
+.code examples/calc_functional.go
+
+* Rewrite with functions con
+
+.code examples/calc_functional_main.go
+
+* Concurrency in Go
+
+.play examples/daisy.go
+
+* Chinese whispers, gopher style
+
+.image /examples/images/chinese_whispers.jpg
+
+* Web Services Made Easy
+
+.play examples/web.go
+
+* Applications and Use Cases
+
+- Web Services & Microservices
+  - Fast compilation
+  - Small, efficient binaries
+  - Rich standard library
+
+- DevOps & Cloud
+  - Docker
+  - Kubernetes
+  - Cloud-native tools
+
+- Blockchain
+  - Ethereum (geth)
+  - Hyperledger Fabric
+
+* Popular Web Frameworks
+
+- Gin: High performance
+- Echo: Minimalist
+- Goravel: Laravel-inspired
+- Fiber: Express-inspired
+
+* Learning Resources
+
+.link https://go.dev Official Go Website
+.link https://tour.golang.org Go Tour
+
+Books:
+- [[https://www.amazon.com/Programming-Language-Addison-Wesley-Professional-Computing/dp/0134190440]["The Go Programming Language" by Donovan & Kernighan]]
+- [[https://www.oreilly.com/library/view/learning-go-2nd/9781098139285/][Learning Go, 2nd Edition]]
+- [[https://www.oreilly.com/library/view/concurrency-in-go/9781491941294/][Concurrency in Go]]
+
+Online:
+- [[https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.youtube.com/watch%3Fv%3Dun6ZyFkqFKo&ved=2ahUKEwiCrcDKo76JAxV0fKQEHUp4LbwQtwJ6BAgPEAI&usg=AOvVaw1druIlTtAUdOD_oFCIxhTx][Go Programming – Golang Course with Bonus Projects]]
+- [[https://www.coursera.org/specializations/google-golang][Programming with Google Go Specialization]]
+- [[https://go.dev/doc/effective_go][Effective Go]]
+
+* Thank You!
+
+Any questions?
+
+how can find me?
+Contact: With @Younesious in any social media Where I have an account :)
+
+[[https://github.com/younesious][Github]]   [[https://www.linkedin.com/in/younesious/][Linkedin]]   [[https://x.com/Younesious][X]]
+
+* Discount code
+
+You can start learning Go now with [[https://quera.org/college/landpage/14961/golang][Quera]]
+code: u1KTNTq

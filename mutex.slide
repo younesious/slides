@@ -1,0 +1,93 @@
+Mutexes in Go: Handling Concurrency Safely
+Tags: golang, concurrency, mutex
+
+Younes Mahmoudi
+Quera & Khajeh Nasir
+
+* The Problem: Shared State
+
+- Concurrency = multiple goroutines running
+- Sometimes they need to access **shared data**
+- Without coordination → race conditions:
+  - Two goroutines updating the same variable
+  - Corrupted state, unexpected results
+
+.image examples/images/race_condition.png
+
+* Early Solution: Semaphores
+
+- Invented by Edsger Dijkstra (1960s)
+- Counting mechanism (permit-based)
+- Complex to use, error-prone
+- Deadlocks and priority inversion risks
+- Go philosophy: prefer simplicity
+
+* Mutex Basics
+
+- Short for **Mutual Exclusion**
+- Only **one goroutine** can hold it at a time
+- Two operations:
+  - `Lock()` → enter critical section
+  - `Unlock()` → leave critical section
+- Provided by `sync.Mutex`
+
+.code examples/mutex_basic.go
+
+* Under the Hood (simplified)
+
+- `sync.Mutex` in Go runtime:
+  - Implemented using atomic CAS (Compare-And-Swap)
+  - If lock is busy → goroutine is parked (sleeps)
+  - When unlocked → one waiting goroutine is woken up
+- Efficient, lightweight, no spinning unless contended
+
+.code examples/mutex_runtime.go
+
+* Mutex vs Channels
+
+- Channels are higher-level abstraction
+- Mutex: explicit lock/unlock around shared data
+- Channels: share memory by communicating
+- Guideline:
+  - Prefer **channels** for workflow coordination
+  - Use **mutex** when protecting shared state is simpler
+
+.code examples/mutex_vs_channel.go
+
+* CSP Model in Go
+
+- Communicating Sequential Processes (CSP)
+- Core idea:
+  - Don’t communicate by sharing memory
+  - Share memory by communicating
+- Goroutines + Channels implement CSP
+- But Mutex still exists for low-level cases
+
+.image examples/images/csp_model.png
+
+* Mutex in Real Industry
+
+- Caches (protecting in-memory maps)
+- Databases (transaction locks)
+- Web servers (shared counters, metrics)
+- Example: 
+
+.code examples/mutex_cache.go
+
+* Conclusion
+
+- Concurrency introduces race conditions
+- Mutex solves by **exclusive access**
+- Channels and CSP → preferred in Go
+- Use Mutex when:
+  - Shared state is inevitable
+  - Simplicity > message passing
+
+* Thank You!
+
+Any questions?
+
+Contact: With @Younesious in any social media Where I have an account :)
+
+[[https://github.com/younesious][Github]]   [[https://www.linkedin.com/in/younesious/][Linkedin]]   [[https://x.com/Younesious][X]]
+
