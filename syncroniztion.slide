@@ -1,37 +1,64 @@
-Mutexes in Go: Handling Concurrency Safely
+Synchronization in Go
 Tags: golang, concurrency, mutex
 
 Younes Mahmoudi
-Quera & Khajeh Nasir
+Quera
 
 * The Problem: Shared State
 
 - Concurrency = multiple goroutines running
-- Sometimes they need to access **shared data**
+- Sometimes they need to access shared data
 - Without coordination → race conditions:
-  - Two goroutines updating the same variable
-  - Corrupted state, unexpected results
+- Multiple goroutines try to access and modify same resources
+- Corrupted state, unexpected results
 
-.image examples/images/race_condition.png
+.image examples/images/race_condition.webp 300 _
+
+* Go Code Example
+
+.play examples/race.go
 
 * Early Solution: Semaphores
 
 - Invented by Edsger Dijkstra (1960s)
-- Counting mechanism (permit-based)
 - Complex to use, error-prone
-- Deadlocks and priority inversion risks
+- Deadlocks and priority inversion (slow task blocks faster ones) risks
 - Go philosophy: prefer simplicity
 
 * Mutex Basics
 
-- Short for **Mutual Exclusion**
-- Only **one goroutine** can hold it at a time
-- Two operations:
-  - `Lock()` → enter critical section
-  - `Unlock()` → leave critical section
+- Short for Mutual Exclusion
+- Only one goroutine can hold it at a time
+- Two main methods:
+- `Lock()` → enter critical section (get the lock)
+- `Unlock()` → leave critical section (release the lock)
 - Provided by `sync.Mutex`
 
-.code examples/mutex_basic.go
+* Code
+
+.play examples/mutex_basic.go
+
+
+* RWMutex
+
+- `sync.RWMutex` = Read/Write Mutex
+- Multiple readers at the same time
+- Only one writer (exclusive lock)
+- Best when reads >> writes
+
+    var rw sync.RWMutex
+    var data int
+
+    // Reader
+    rw.RLock()
+    fmt.Println(data)
+    rw.RUnlock()
+
+    // Writer
+    rw.Lock()
+    data++
+    rw.Unlock()
+
 
 * Under the Hood (simplified)
 
@@ -43,14 +70,28 @@ Quera & Khajeh Nasir
 
 .code examples/mutex_runtime.go
 
+* Deadlock code
+
+.play examples/deadlock.go
+
+* Deadlock Solution
+
+.play examples/deadlock_solution.go
+
+* Recommendation
+
+- Deadlock happend when both goroutine wait forever → program stuck
+- Use `defer` to realease the lock
+- Try-lock with timeout
+- Redesign with channels
+
 * Mutex vs Channels
 
 - Channels are higher-level abstraction
 - Mutex: explicit lock/unlock around shared data
 - Channels: share memory by communicating
-- Guideline:
-  - Prefer **channels** for workflow coordination
-  - Use **mutex** when protecting shared state is simpler
+- Prefer channels for workflow coordination
+- Use mutex when protecting shared state is simpler
 
 .code examples/mutex_vs_channel.go
 
@@ -58,10 +99,9 @@ Quera & Khajeh Nasir
 
 - Communicating Sequential Processes (CSP)
 - Core idea:
-  - Don’t communicate by sharing memory
-  - Share memory by communicating
+- Don’t communicate by sharing memory
+- Share memory by communicating
 - Goroutines + Channels implement CSP
-- But Mutex still exists for low-level cases
 
 .image examples/images/csp_model.png
 
@@ -70,18 +110,13 @@ Quera & Khajeh Nasir
 - Caches (protecting in-memory maps)
 - Databases (transaction locks)
 - Web servers (shared counters, metrics)
-- Example: 
-
-.code examples/mutex_cache.go
 
 * Conclusion
 
 - Concurrency introduces race conditions
-- Mutex solves by **exclusive access**
+- Mutex solves by exclusive access
 - Channels and CSP → preferred in Go
-- Use Mutex when:
-  - Shared state is inevitable
-  - Simplicity > message passing
+- Use Mutex when shared state is inevitable
 
 * Thank You!
 

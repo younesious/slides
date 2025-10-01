@@ -5,23 +5,19 @@ import (
 	"sync"
 )
 
-var counter int
-var mu sync.Mutex
-
 func main() {
+	var counter int
 	var wg sync.WaitGroup
-
-	for i := 0; i < 5; i++ {
+	var mu sync.Mutex
+	for i := 0; i < 1000; i++ {
 		wg.Add(1)
-		go func(id int) {
-			defer wg.Done()
+		go func() {
 			mu.Lock()
 			counter++
-			fmt.Println("Goroutine", id, "incremented counter to", counter)
 			mu.Unlock()
-		}(i)
+			wg.Done()
+		}()
 	}
-
 	wg.Wait()
 	fmt.Println("Final counter:", counter)
 }

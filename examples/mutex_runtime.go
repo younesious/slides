@@ -1,29 +1,24 @@
 // This is just a simplified look into sync.Mutex internals.
-// Real implementation is in Go runtime (runtime/sema.go).
+package sync
 
-package main
+import (
+	"sync/atomic"
+	"unsafe"
+)
 
-import "fmt"
-
-type SimpleMutex struct {
-	locked bool
+type Mutex struct {
+	state int32 // 32 bit - bit 0 lock - bit 1 goroutine woken - bit 2 starvation - (3-31) waiting
+	sema  uint32
 }
 
-func (m *SimpleMutex) Lock() {
-	if m.locked {
-		fmt.Println("waiting... (in reality goroutine would be parked)")
+func (m *Mutex) Lock() {
+	// Fast path: grab unlocked mutex.
+	if atomic.CompareAndSwapInt32(&m.state, 0, mutexLocked) {
+		if race.Enabled {
+			race.Acquire(unsafe.Pointer(m))
+		}
+		return
 	}
-	m.locked = true
-}
-
-func (m *SimpleMutex) Unlock() {
-	m.locked = false
-}
-
-func main() {
-	var m SimpleMutex
-	m.Lock()
-	fmt.Println("Locked once")
-	m.Unlock()
-	fmt.Println("Unlocked")
+	// Slow path (outlined so that the fast path can be inlined)
+	m.lockSlow()
 }
